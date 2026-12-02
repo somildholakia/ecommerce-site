@@ -26,3 +26,21 @@ No real orders, payments, inventory, authentication, backend or email subscripti
 
 ## Photo credits
 Illustrative interior and product photographs were downloaded from Unsplash and optimized locally. The original photo IDs are retained in the filenames. Photo sources: [Unsplash](https://unsplash.com/); direct source links are in `assets/photo-sources.txt`. Review suitability and rights separately before using these illustrative photos for a commercial client.
+
+## Shopping Studio: ten refinement loops
+Each pass adds one workflow with direct browser acceptance in `qa/shopping.py`. All data is fictional or confined to the current browser.
+
+| Pass | New feature | Observable acceptance |
+| --- | --- | --- |
+| 1 | Budget filtering | ₹3,000 cap shows exactly three eligible items and clearing restores the range. |
+| 2 | Three-product comparison | Compare three products side by side, reject a fourth, remove an item, restore focus. |
+| 3 | Demo inventory guards | Sofa stops at two units in both detail and cart controls. |
+| 4 | Recently viewed | Viewing a product records it across reload and reopens it from the list. |
+| 5 | Save and restore a bag | Save clears the active bag, reload preserves the other copy, restore brings quantities back. |
+| 6 | Pickup fulfilment | Switching to pickup removes the standard shipping fee from a small bag. |
+| 7 | Business-day estimates | Standard delivery and pickup expose distinct illustrative date windows. |
+| 8 | Reversible demo offer | Apply 10% (max ₹500), inspect the arithmetic, and remove the offer without clearing the bag. |
+| 9 | Browser-local order history | A simulated pickup order and discounted total survive reload. |
+| 10 | Download a simulated receipt | A local text file matches line items and discounts and states no payment was taken. |
+
+For the full acceptance path run `python3 qa/shopping.py` against a local server on port 4301 or pass `DEMO_URL`. The original journey stays covered by `qa/flow.py`. Screenshots are captured from the actual 1440×900 browser view; the suite also checks 320px layout.
