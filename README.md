@@ -72,3 +72,6 @@ The storefront now has **16 fictional pieces**, adding two each to Furniture, Li
 | 12 | More art and copy can slow first use; kept artwork lazy, local and tiny, with reusable search data and existing checkout boundaries. | Final Chromium content test reports zero third-party requests or JS errors and prior shop/shopping/mobile regression suites cover existing actions. |
 
 Run `qa/catalog_content.py` on port 4322 or pass `DEMO_URL`; it captures desktop storefront, new collection and both small-phone product states. Sample spec and prices are illustrative and no payment, real delivery, or personal customer data is used.
+
+## Plum photo-led storefront
+See [visual release notes and browser verification](docs/visual-release.md). All checkout, reorder and receipt behavior remains a local simulation.
