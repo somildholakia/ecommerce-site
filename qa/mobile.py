@@ -19,7 +19,7 @@ with sync_playwright() as p:
     page.screenshot(path=screens/"forma-home.png")
     page.get_by_role("button",name="Room sets").click()
     sets=page.get_by_role("dialog",name="Shop room sets")
-    expect(sets.locator(".room-set")).to_have_count(3)
+    expect(sets.locator(".room-set")).to_have_count(4)
     sets.get_by_role("button",name="Add The Slow Living Set").click()
     sets.get_by_role("button",name="Add The Slow Living Set").click()
     sets.get_by_role("button",name="Add The Slow Living Set").click()

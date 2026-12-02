@@ -52,3 +52,23 @@ For the full acceptance path run `python3 qa/shopping.py` against a local server
 - **Reorder from history:** add the previous demo order lines in one step, still respecting current demo stock. This only edits the bag; it never places an order automatically.
 
 `qa/mobile.py` verifies desktop copy/deep-link, atomic set addition and reorder, then exercises real touch interaction at 320×568 and 390×844, including search/filter, compare dialog and focus, cart quantities, and no horizontal overflow. It records actual desktop and both phone views. A local server on port 4315 is the default; use `DEMO_URL` to test a hosted build. Earlier `qa/flow.py` and `qa/shopping.py` remain regression coverage. Checkout still uses fictional preset details only and never processes payment or real orders.
+
+## Expanded collection: twelve checked refinement passes
+The storefront now has **16 fictional pieces**, adding two each to Furniture, Lighting, Decor, and Tableware. New illustrations are original FORMA demo artwork, not photographs of manufactured goods. The new SVGs were authored for this release; the previous Unsplash credits still apply only to the existing photography.
+
+| Pass | Inspected and changed | Verification |
+| --- | --- | --- |
+| 1 | Eight-piece catalog had few choices per category; added eight distinct fictional products with believable details and price bands. | Catalog lists 16; the new edition has exactly two choices in each of four categories. |
+| 2 | The old Reading Lamp reused the Arc image; replaced the duplicate and drew eight independent new product SVGs. | New collection has eight distinct local sources, all successfully decoded. |
+| 3 | Old detail pages lacked concrete measurements and care; added structured material, dimensions and care for all 16. | Exact-linked espresso detail displays capacity and dishwasher guidance. |
+| 4 | New pieces were hidden after old stock; added a new-collection filter and newest-first sorting. | Newest-first starts with Alder; the edition isolates eight items. |
+| 5 | Category, edition, and search could become unclear after refinement; united rendering and complete reset. | Combined collection/category shows two; Clear filters restores 16. |
+| 6 | Title-only search missed concrete materials; indexed normalized product prose, dimensions and materials once on initialization. | Accent-insensitive “acacía clipped” resolves only the Mesa serving board. |
+| 7 | Comparison showed price/rating without the real differentiators; added materials and dimensions. | Compared desk and planter expose independent exact spec values. |
+| 8 | Exact product links opened well but had no sensible keyboard return target after direct entry. | A direct espresso link opens the right dialog; Escape moves focus to product search. |
+| 9 | The new collection did not participate in room bundles or inventory. | Espresso Corner contains both new items, drawer/subtotal match, and the previous all-or-nothing stock regression still passes. |
+| 10 | New high-ticket pair needed verified promo and order arithmetic. | ₹6,698 falls to ₹6,198 with the capped demo offer; receipt retains the two items and exact total. |
+| 11 | Mobile now has a third filter plus longer descriptions; improved small-phone filter and specs wrapping. | 320×568 and 390×844 real touch search/refine/open shows the long lamp specification without horizontal overflow. |
+| 12 | More art and copy can slow first use; kept artwork lazy, local and tiny, with reusable search data and existing checkout boundaries. | Final Chromium content test reports zero third-party requests or JS errors and prior shop/shopping/mobile regression suites cover existing actions. |
+
+Run `qa/catalog_content.py` on port 4322 or pass `DEMO_URL`; it captures desktop storefront, new collection and both small-phone product states. Sample spec and prices are illustrative and no payment, real delivery, or personal customer data is used.

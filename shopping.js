@@ -3,10 +3,11 @@
   const BUNDLES=[
     {key:"reading",name:"The Reading Nook",copy:"A warm lamp and sculptural chair for a quiet corner.",ids:[1,7]},
     {key:"table",name:"The Sunday Table",copy:"An everyday place for shared meals.",ids:[6,4]},
-    {key:"living",name:"The Slow Living Set",copy:"A sofa, tactile linen, and a warm table lamp.",ids:[3,8,2]}
+    {key:"living",name:"The Slow Living Set",copy:"A sofa, tactile linen, and a warm table lamp.",ids:[3,8,2]},
+    {key:"espresso",name:"The Espresso Corner",copy:"Four cups and an acacia serving board for a short coffee ritual.",ids:[15,16]}
   ];
   const slug=p=>p.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-  const KEY="forma-shopping-v2", STOCK=[0,4,8,2,7,5,6,4,12];
+  const KEY="forma-shopping-v2", STOCK=[0,4,8,2,7,5,6,4,12,5,4,7,6,8,8,6,10];
   const product=id=>catalog.find(p=>p.id===id);
   const limit=id=>STOCK[id]||0;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -91,7 +92,7 @@
   }
   function ordered(ref){state.orders=[{ref,date:localDay(),items:cleanCart(cart),...quote()},...state.orders].slice(0,10);persist();refreshCounts();}
   function compare(){
-    const items=state.compared.map(product);const contents=items.length?'<div class="compare-grid">'+items.map(p=>'<article>'+photo(p)+'<h3>'+p.name+'</h3><p>'+p.category+' · '+money(p.price)+'</p><p>★ '+p.rating+' · '+limit(p.id)+' available</p><button class="shop-mini" type="button" data-forma-remove-compare="'+p.id+'">Remove '+p.name+'</button></article>').join("")+'</div>':'<p>Use Compare on the catalog to choose up to three products.</p>';
+    const items=state.compared.map(product);const contents=items.length?'<div class="compare-grid">'+items.map(p=>'<article>'+photo(p)+'<h3>'+p.name+'</h3><p>'+p.category+' · '+money(p.price)+'</p><p>★ '+p.rating+' · '+limit(p.id)+' available</p><dl><dt>Material</dt><dd>'+p.specs.Material+'</dd><dt>Dimensions</dt><dd>'+p.specs.Dimensions+'</dd></dl><button class="shop-mini" type="button" data-forma-remove-compare="'+p.id+'">Remove '+p.name+'</button></article>').join("")+'</div>':'<p>Use Compare on the catalog to choose up to three products.</p>';
     openModal('<div class="checkout"><span class="eyebrow">Shopping tools</span><h2 id="modalTitle">Compare products</h2>'+contents+'</div>');
   }
   function recent(){
@@ -152,5 +153,5 @@
   globalThis.formaShopping={limit,seen,refresh,detail,checkout,ordered,quotedTotal:()=>quote().total};
   render();
   const direct=new URLSearchParams(location.search).get("product"), productFromUrl=catalog.find(p=>slug(p)===direct);
-  if(productFromUrl)view(productFromUrl.id);
+  if(productFromUrl){view(productFromUrl.id);modalReturn=$("searchBtn");}
 })();
