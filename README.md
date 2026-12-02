@@ -44,3 +44,11 @@ Each pass adds one workflow with direct browser acceptance in `qa/shopping.py`. 
 | 10 | Download a simulated receipt | A local text file matches line items and discounts and states no payment was taken. |
 
 For the full acceptance path run `python3 qa/shopping.py` against a local server on port 4301 or pass `DEMO_URL`. The original journey stays covered by `qa/flow.py`. Screenshots are captured from the actual 1440×900 browser view; the suite also checks 320px layout.
+
+## Phone-first polish and three added shopping workflows
+- Shopping, search, comparison and bag actions now stay within thumb reach in a dedicated mobile bar. The hero CTA appears above the bar at 320×568. Compact headings and imagery still show the FORMA look; mobile filters use touch-sized controls and a clear action. Dialogs and the full-height bag restore focus to the original action.
+- **Share a product:** product details copy a stable query link. Opening it in a fresh tab opens that exact product, with a manual-copy field when clipboard access is unavailable.
+- **Shop room sets:** three curated collections add their products atomically. Before adding, every item is checked against demo stock limits, so a failed stock check never leaves a partial set in the bag.
+- **Reorder from history:** add the previous demo order lines in one step, still respecting current demo stock. This only edits the bag; it never places an order automatically.
+
+`qa/mobile.py` verifies desktop copy/deep-link, atomic set addition and reorder, then exercises real touch interaction at 320×568 and 390×844, including search/filter, compare dialog and focus, cart quantities, and no horizontal overflow. It records actual desktop and both phone views. A local server on port 4315 is the default; use `DEMO_URL` to test a hosted build. Earlier `qa/flow.py` and `qa/shopping.py` remain regression coverage. Checkout still uses fictional preset details only and never processes payment or real orders.
